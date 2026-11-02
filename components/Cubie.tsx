@@ -1,7 +1,7 @@
 'use client';
 
 import { useTexture, RoundedBox } from '@react-three/drei';
-import { Vector3, Group } from 'three';
+import { Group } from 'three';
 import { forwardRef, useMemo } from 'react';
 import * as THREE from 'three';
 
@@ -16,6 +16,32 @@ interface CubieProps {
   position: [number, number, number]; // Logical position -1, 0, 1
   initialPosition: [number, number, number]; // To determine textures
 }
+
+// One rounded-square sticker shape for every face
+const STICKER = 0.86;
+const stickerGeometry = (() => {
+  const h = STICKER / 2;
+  const r = 0.1;
+  const shape = new THREE.Shape();
+  shape.moveTo(-h + r, -h);
+  shape.lineTo(h - r, -h);
+  shape.quadraticCurveTo(h, -h, h, -h + r);
+  shape.lineTo(h, h - r);
+  shape.quadraticCurveTo(h, h, h - r, h);
+  shape.lineTo(-h + r, h);
+  shape.quadraticCurveTo(-h, h, -h, h - r);
+  shape.lineTo(-h, -h + r);
+  shape.quadraticCurveTo(-h, -h, -h + r, -h);
+  const geo = new THREE.ShapeGeometry(shape, 6);
+  const pos = geo.attributes.position;
+  const uv = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    uv[i * 2] = pos.getX(i) / STICKER + 0.5;
+    uv[i * 2 + 1] = pos.getY(i) / STICKER + 0.5;
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return geo;
+})();
 
 // Standard Colors
 const COLORS = {
@@ -103,50 +129,39 @@ export const Cubie = forwardRef<Group, CubieProps>(({ position, initialPosition 
 
   return (
     <group ref={ref} position={position}>
-      {/* Base Cube - Rounded Black Plastic */}
+      {/* Plastic body: matte, so it reads as a shape instead of a mirror */}
       <RoundedBox args={[0.98, 0.98, 0.98]} radius={0.08} smoothness={4}>
-        <meshPhysicalMaterial 
-            color={COLORS.internal} 
-            roughness={0.4} 
-            metalness={0.1} 
-            clearcoat={0.5}
-        />
+        <meshStandardMaterial color={COLORS.internal} roughness={0.75} metalness={0} />
       </RoundedBox>
 
-      {/* Faces with Stickers */}
       {faces.map((face, i) => (
         <group key={i} position={face.pos as [number, number, number]} rotation={face.rot as [number, number, number]}>
-           {/* 1. The Colored Sticker/Plastic - Slightly glossy */}
-           {face.color !== COLORS.internal && (
-             <mesh position={[0, 0, 0.01]}> 
-               <planeGeometry args={[0.88, 0.88]} /> 
-               <meshPhysicalMaterial 
-                color={face.color} 
-                roughness={0.1} 
-                metalness={0.1}
-                clearcoat={1}
-                clearcoatRoughness={0.1}
+          {face.color !== COLORS.internal && (
+            <mesh position={[0, 0, 0.01]} geometry={stickerGeometry}>
+              <meshStandardMaterial
+                color={face.color}
+                roughness={0.55}
+                metalness={0}
                 polygonOffset
                 polygonOffsetFactor={-1}
-               />
-             </mesh>
-           )}
+              />
+            </mesh>
+          )}
 
-           {/* 2. The Face Image Overlay */}
-           {face.texture && (
-             <mesh position={[0, 0, 0.025]}>
-               <planeGeometry args={[0.88, 0.88]} />
-               <meshStandardMaterial 
-                 map={face.texture} 
-                 transparent 
-                 opacity={1} 
-                 depthTest={true}
-                 depthWrite={false}
-                 roughness={0.8}
-                 metalness={0}
-               />
-             </mesh>
-           )}
+          {/* Face artwork printed on the sticker */}
+          {face.texture && (
+            <mesh position={[0, 0, 0.012]} geometry={stickerGeometry}>
+              <meshStandardMaterial
+                map={face.texture}
+                transparent
+                depthWrite={false}
+                roughness={0.9}
+                metalness={0}
+                polygonOffset
+                polygonOffsetFactor={-2}
+              />
+            </mesh>
+          )}
         </group>
       ))}
     </group>

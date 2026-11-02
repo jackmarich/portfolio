@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "JACK MARICH",
-  description: "Creative Developer Portfolio",
+  title: "Jack Marich",
+  description: "Jack Marich, engineer and founder. Built Draw the Flag and Bean's Bagels.",
 };
 
 export default function RootLayout({

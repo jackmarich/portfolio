@@ -12,6 +12,33 @@ body {
   overflow: hidden; /* Prevent scroll on 3D view */
 }
 
+/* Home page: plain white (or near-black in dark mode), one screen */
+body:has(.home) {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --line: rgba(0, 0, 0, 0.18);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+@media (max-width: 767px) {
+  body:has(.home) {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body:has(.home) {
+    --bg: #0e0e0e;
+    --ink: #f2f2f2;
+    --muted: #8f8f8f;
+    --line: rgba(255, 255, 255, 0.22);
+  }
+}
+
 @keyframes fall-bounce {
   0% {
     transform: translateY(-100vh);
