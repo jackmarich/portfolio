@@ -12,7 +12,7 @@ body {
   overflow: hidden; /* Prevent scroll on 3D view */
 }
 
-/* Home page: plain white (or near-black in dark mode), one screen */
+/* Home page: plain white (or near-black in dark mode), one screen except on short phones */
 body:has(.home) {
   --bg: #ffffff;
   --ink: #111111;
@@ -28,6 +28,7 @@ body:has(.home) {
   body:has(.home) {
     font-size: 15px;
     line-height: 1.45;
+    overflow: hidden auto; /* short phones scroll; taller ones still fit one screen */
   }
 }
 @media (prefers-color-scheme: dark) {

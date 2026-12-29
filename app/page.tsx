@@ -11,6 +11,11 @@ const projects = [
     blurb: 'A flag-drawing game. 115,000+ players, $0 on marketing.',
   },
   {
+    name: 'Living Earth',
+    href: 'https://earth.jackmarich.com',
+    blurb: 'Live globe of planes and ships. 13M updates a day.',
+  },
+  {
     name: "Bean's Bagels",
     href: 'https://eatbeansbagels.com',
     blurb: 'Campus bagel delivery. Served 37% of Lafayette.',
@@ -33,7 +38,7 @@ const linkClass =
 
 export default function Home() {
   return (
-    <main className="home mx-auto grid h-[100svh] max-w-[1100px] grid-rows-[minmax(0,1fr)_auto] gap-4 px-6 py-5 md:gap-6 md:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:grid-rows-1 md:items-center md:gap-12">
+    <main className="home mx-auto grid min-h-[100svh] max-w-[1100px] grid-rows-[minmax(300px,1fr)_auto] md:h-[100svh] gap-4 px-6 py-5 md:gap-6 md:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:grid-rows-1 md:items-center md:gap-12">
       <section className="order-2 md:order-1">
         <h1 className="text-[1.75rem] md:text-[2rem] font-semibold leading-tight tracking-[-0.02em]">Jack Marich</h1>
         <p className="mt-1 mb-5 text-[var(--muted)] md:mb-10">
